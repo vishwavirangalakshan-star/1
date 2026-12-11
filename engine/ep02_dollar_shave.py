@@ -211,8 +211,8 @@ SFX = [(0.05, "whoosh", 1, .35), (0.6, "pop", 1, 1100), (4.3, "impact", .9, None
        (_S7, "pop", 1, 700), (P2 + P2L[4] - .15, "whoosh", 1, .35), (P2 + P2L[5] - .15, "whoosh", 1, .4),
        (P2 + P2L[5] + 0.5, "ding", .7, 1760)]
 
-# subtitles: (start, end, text), timed to the voice's pauses
-SUBS = [
+# subtitles are off (user prefers no burnt-in Sinhala subtitles); kept for reference only
+_SUBS_UNUSED = [
     (0.17, 2.63, "ඩොලර් හාරදාහයි පන්සීයක video එකක්."),
     (3.02, 4.30, "ඒකෙන් හැදුනේ..."),
     (4.37, 6.85, "ඩොලර් බිලියනයක company එකක්."),

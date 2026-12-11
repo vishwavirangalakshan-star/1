@@ -31,10 +31,7 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
 ## A. Morning production run (07:00)
 
 1. **Setup.** `add_repo` vishwavirangalakshan-star/1 with push access, clone it as add_repo says,
-   `pip install --break-system-packages cairocffi`. Check `ffmpeg` exists. Stage the subtitle fonts
-   from `C:\\Users\\ADMIN\\Downloads` with `device_stage_files` and copy them into `<repo>/fonts/`
-   (not committed): `AF Sigiri.ttf` and `BenmoreTrial-Bold.otf`. If one is missing there, ask the
-   user to put it in Downloads; the build falls back to Poppins meanwhile.
+   `pip install --break-system-packages cairocffi`. Check `ffmpeg` exists.
 2. **Topics.** In `content/week1.md` take the first two rows with status `todo`, in order.
    The first goes to slot A (12:30), the second to slot B (20:00), dated today.
 3. **Research.** For each topic, search and open 2–3 good sources (news, the company, award
@@ -69,9 +66,8 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
    (hook, setup, how it worked, results with numbers, lesson, CTA ending with
    `end_card(ctx, v, T)`), a `SCENES` list of `(name, function, seconds)` and an `SFX` list
    (whoosh at scene starts, pop when things appear, impact/ding on big reveals).
-   Add a `SUBS` list of `(start, end, text)` Sinhala subtitles: the script split into short
-   phrases (2–6 words), each timed to its spoken words from the pauses list (see ep02 for the
-   pattern). The build burns them in (AF Sigiri for Sinhala, Benmore for English words).
+   **No subtitles**: the user prefers videos without burnt-in Sinhala subtitles. Do not add a
+   `SUBS` list unless he asks again.
    Draw props with the library; invent simple new ones in the same flat style when needed.
    Keep text inside x 80–1000 and y 300–1650 (TikTok covers the edges).
 8. **Check.** `python3 engine/build.py stills epNN_<slug> <t1> <t2> …` at the busiest moments,
