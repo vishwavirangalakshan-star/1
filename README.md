@@ -4,7 +4,9 @@ TownLight Media (TikTok / Facebook / Instagram) social videos සහ ඒවා �
 
 ## Folders
 - `videos/` – post කරන්න ලෑස්ති videos (9:16, 1080x1920). Facebook/Instagram posting සඳහා මේ files වල public "raw" link එක පාවිච්චි කරනවා.
-- `engine/` – videos render කරන code එක (`render.py` = animation, `audio.py` = music + sound effects).
+- `engine/` – videos හදන engine එක (`tlm.py`, `tlm_audio.py`, `build.py`) සහ episode files.
+- `PLAYBOOK.md` – daily automation runs follow කරන instructions.
+- `content/` – topic calendar. `posts/queue.json` – approve කරපු සහ post කරපු videos.
 - `assets/` – logo. (Fonts public repo එකට දාලා නැහැ.)
 
 ## Episodes

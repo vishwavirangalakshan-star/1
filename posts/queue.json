@@ -1,0 +1,21 @@
+{
+  "_note": "One entry per video. The production run adds entries with approved=false. Only the user's own approval in chat sets approved=true. Posting runs post an entry only when approved=true, its date is today and its slot matches.",
+  "accounts": {
+    "facebook_organic": "872818129252854",
+    "instagram": "17841435087442721",
+    "tiktok_organic": "_000T_ktxY_ujYw-cg76k1r7UxR-U7SBhDhk"
+  },
+  "items": [
+    {
+      "date": "2026-12-11",
+      "slot": "A",
+      "ep": "ep01-burger-king",
+      "video": "videos/ep01-burger-king.mp4",
+      "caption": "Burger King එක McDonald's එක පාවිච්චි කරලා customers ලක්ෂ 15ක් ගත්ත හැටි 🍔🤯\nඔයාගේ business එකට මේ වගේ idea එකක් තියෙනවද? Comment කරන්න 👇\n\n📞 070 3333 050 | 070 3333 548\n#businesstips #marketing #srilanka #businesskatha #townlightmedia #fyp",
+      "approved": true,
+      "facebook": "posted",
+      "instagram": "posted",
+      "tiktok": "posted"
+    }
+  ]
+}
