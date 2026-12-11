@@ -6,7 +6,7 @@ check every figure with real sources before it goes in a script.
 
 | Date | Slot | EP | Topic | Hook idea | TLM lesson | Status |
 |---|---|---|---|---|---|---|
-| 2026-12-12 | A 12:30 | 02 | Dollar Shave Club launch video | A tiny-budget video that built a huge company | Content beats budget (social media) | todo |
+| 2026-12-11 | B 20:00 | 02 | Dollar Shave Club launch video | A tiny-budget video that built a huge company | Content beats budget (social media) | ready |
 | 2026-12-12 | B 20:00 | 03 | KFC UK chicken shortage, "FCK" apology ad | A chicken shop with no chicken | Turn a mistake into great marketing | todo |
 | 2026-12-13 | A 12:30 | 04 | Coca-Cola "Share a Coke" | What happened when bottles got people's names | The customer's name grabs attention | todo |
 | 2026-12-13 | B 20:00 | 05 | Red Bull Stratos jump | Why jump from space to sell a drink? | Sell the story, not the product | todo |
