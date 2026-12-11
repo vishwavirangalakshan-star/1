@@ -59,6 +59,11 @@ def video(epname, voice):
             f.write(f"file '{n}.mp4'\n")
     sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(out, "list.txt"),
         "-c", "copy", os.path.join(out, "video.mp4")])
+    import tlm_subs
+    vid = os.path.join(out, "video.mp4")
+    if getattr(ep, "SUBS", None):
+        tlm_subs.burn(vid, os.path.join(out, "video_subs.mp4"), ep.SUBS, os.path.join(out, "subs"))
+        vid = os.path.join(out, "video_subs.mp4")
     tlm_audio.write(os.path.join(out, "music.wav"), tlm_audio.make_music(total))
     tlm_audio.write(os.path.join(out, "sfx.wav"), tlm_audio.make_sfx(getattr(ep, "SFX", []), total))
     fc = (f"[0:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=80,"
@@ -71,7 +76,7 @@ def video(epname, voice):
         os.path.join(out, "mix.wav")])
     os.makedirs(os.path.join(ROOT, "videos"), exist_ok=True)
     final = os.path.join(ROOT, "videos", epname + ".mp4")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(out, "video.mp4"), "-i", os.path.join(out, "mix.wav"),
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-i", os.path.join(out, "mix.wav"),
         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
         "-movflags", "+faststart", final])
     # small copy for the Chrome upload limit (3.8 MB)
