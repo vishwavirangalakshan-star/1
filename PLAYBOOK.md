@@ -32,8 +32,8 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
 
 1. **Setup.** `add_repo` vishwavirangalakshan-star/1 with push access, clone it as add_repo says,
    `pip install --break-system-packages cairocffi`. Check `ffmpeg` exists.
-2. **Topics.** In `content/week1.md` take today's two rows (slot A and B) with status `todo`.
-   If today has none, take the next two `todo` rows.
+2. **Topics.** In `content/week1.md` take the first two rows with status `todo`, in order.
+   The first goes to slot A (12:30), the second to slot B (20:00), dated today.
 3. **Research.** For each topic, search and open 2–3 good sources (news, the company, award
    case studies). Note the facts you will use and their links.
 4. **Script** (Sinhala, spoken style, about 60–70 seconds, roughly 140–170 words):
@@ -44,18 +44,20 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
    - End: a question to comment on + "ලබන කතාව, <next topic teaser>. Follow කරන්න."
    - No phone numbers in the voice (they go on the end card and in the caption).
    - Write English words the way Sri Lankans say them in Sinhala sentences (customers, app, idea).
-5. **Voice** (built-in browser on the user's computer):
-   1. Open `https://aistudio.google.com/generate-speech`. It is signed in.
+5. **Voice** (Claude in Chrome on the user's computer; the built-in browser's downloads do not
+   reach the Downloads folder, so use Chrome):
+   1. In a new Chrome tab open `https://aistudio.google.com/generate-speech` (signed in with the
+      user's Google account).
    2. Click "Create new dialog". Put the script in the "Speech block text" box.
-   3. Open voice settings, filter Masculine, choose **Daro** (confident, low pitch).
+   3. Click the "Speaker 1 - …" chip, search the voices for **Daro** and pick it.
    4. Click "Style" and enter: `Energetic, confident Sri Lankan male storyteller, like a viral
       business story video. Start with curiosity and intrigue, build excitement, slight pause
       before the twist, end warm and clear. Fast-paced but clear.`
    5. Click Run, wait until the timer stops, then click the download icon in the player bar.
    6. The file lands in `C:\Users\ADMIN\Downloads` as `Generated_Audio_<date>.wav`.
       Find the newest one with `device_list_dir` and copy it in with `device_stage_files`.
-   If the computer or browser cannot be reached, send the user the script text, ask him to
-   generate the voice and attach it here, and continue when it arrives.
+   If Chrome or the computer cannot be reached, send the user the script text, ask him to
+   generate the voice in AI Studio (voice Daro) and attach the WAV here, and continue when it arrives.
 6. **Timing.** `python3 engine/build.py pauses <voice.wav>` lists speech chunks. Match each
    sentence of the script to its chunk. Set every scene's start to the start of its first
    sentence, and each on-screen keyword or animation to the moment its word is spoken.
