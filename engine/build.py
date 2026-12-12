@@ -100,5 +100,17 @@ if __name__ == "__main__":
         for t in sys.argv[3:]:
             tlm.still(ep.SCENES, float(t), os.path.join(d, f"{sys.argv[2]}_{float(t):05.1f}.png"))
         print("stills in", d)
+    elif cmd == "thumb":
+        # post cover: thumbnails/<ep>.jpg (1080x1920 JPEG, for Instagram cover_url / TikTok cover)
+        ep = importlib.import_module(sys.argv[2])
+        import tlm
+        d = os.path.join(ROOT, "thumbnails"); os.makedirs(d, exist_ok=True)
+        surf = tlm.cairo.ImageSurface(tlm.cairo.FORMAT_ARGB32, tlm.W, tlm.H)
+        ep.THUMB(tlm.cairo.Context(surf))
+        png = os.path.join(ROOT, "out", sys.argv[2] + "_thumb.png"); os.makedirs(os.path.dirname(png), exist_ok=True)
+        surf.write_to_png(png)
+        jpg = os.path.join(d, sys.argv[2].replace("_", "-") + ".jpg")
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", jpg])
+        print("thumbnail:", jpg)
     elif cmd == "video":
         video(sys.argv[2], sys.argv[3])

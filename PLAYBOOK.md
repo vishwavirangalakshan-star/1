@@ -27,6 +27,9 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
 - `content/week1.md` – the topic calendar. `posts/queue.json` – what is approved and posted.
 - `videos/` – final videos; their public URLs are
   `https://raw.githubusercontent.com/vishwavirangalakshan-star/1/main/videos/<file>.mp4`.
+- `thumbnails/` – one cover image per post (1080x1920 JPEG), public URL
+  `https://raw.githubusercontent.com/vishwavirangalakshan-star/1/main/thumbnails/<file>.jpg`.
+  **Every post gets a thumbnail** (user's request, 2026-12-12).
 
 ## A. Morning production run (07:00)
 
@@ -70,22 +73,27 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
    `SUBS` list unless he asks again.
    Draw props with the library; invent simple new ones in the same flat style when needed.
    Keep text inside x 80–1000 and y 300–1650 (TikTok covers the edges).
+7b. **Thumbnail.** Add a `THUMB(ctx)` function to the episode file (see `ep03_kfc_fck.py`): `bg(ctx, 3.0)`, a
+   "BUSINESS KATHA • EP NN" pill at y 330, a 2-line English hook headline (y ~500 and ~650, 120–150 px, gold/cream
+   with ink stroke), the episode's main prop large in the middle, and one short gold pill at y 1600. Keep it inside
+   x 80–1000 and y 250–1650. Run `python3 engine/build.py thumb epNN_<slug>` → `thumbnails/epNN-<slug>.jpg`, look at it.
 8. **Check.** `python3 engine/build.py stills epNN_<slug> <t1> <t2> …` at the busiest moments,
    look at them, fix overlaps or cut-off text. Then `python3 engine/build.py video epNN_<slug>
    <voice.wav>`. Look at 3–4 frames of the final file.
-9. **Publish to the repo.** Rename the final to `videos/epNN-<slug>.mp4`, add the episode file,
-   set the two calendar rows to `ready`, add two `posts/queue.json` items (approved false,
+9. **Publish to the repo.** Rename the final to `videos/epNN-<slug>.mp4`, add the episode file and the thumbnail,
+   set the two calendar rows to `ready`, add two `posts/queue.json` items (approved false, `thumbnail` = `thumbnails/epNN-<slug>.jpg`,
    facebook/instagram/tiktok "pending", caption in Sinhala with the hashtags
    `#businesstips #marketing #srilanka #businesskatha #townlightmedia #fyp` and the phones
    `📞 070 3333 050 | 070 3333 548`). Commit and push.
-10. **Ask for approval.** Send both videos with `SendUserFile` and one `SendUserMessage`:
+10. **Ask for approval.** Send both videos and both thumbnails with `SendUserFile` and one `SendUserMessage`:
     the two titles, captions, post times (12:30 and 20:00), and the sources used. Ask him to
     reply "ok" or say what to change.
 11. **After he approves** (in this same session):
     - Set `approved: true` on those items in `posts/queue.json`, commit, push.
     - **TikTok** (Claude in Chrome): copy `out/<ep>-tiktok.mp4` into the working folder,
       open `https://www.tiktok.com/tiktokstudio/upload`, upload it to the hidden file input with
-      `file_upload`, replace the description with the caption, choose **Schedule** and set
+      `file_upload`, replace the description with the caption, click **Edit cover** → **Upload** and upload
+      `thumbnails/<ep>.jpg` (copy it into the working folder first), Confirm, choose **Schedule** and set
       today 12:30 (slot A) or 20:00 (slot B), keep "Everyone", then Schedule. Mark
       `tiktok: "scheduled"`, commit, push. If Chrome is not connected, tell him and send the
       TikTok file and caption for him to upload.
@@ -102,7 +110,9 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
    - Facebook: `facebook_organic` action `create_reel`, account `872818129252854`,
      params `video_url`, `description`.
    - Instagram: `instagram` action `create_video_post`, account `17841435087442721`,
-     params `video_url`, `caption`, `share_to_feed: true`.
+     params `video_url`, `caption`, `share_to_feed: true`, and `cover_url` =
+     `https://raw.githubusercontent.com/vishwavirangalakshan-star/1/main/<item.thumbnail>` when the item has a thumbnail.
+   - Facebook `create_reel` has no cover parameter; Facebook picks the cover itself.
 4. Set each platform to "posted" (or "failed: <reason>"), commit, push, and send the user one
    short line with the result. On a failure, do not retry more than once.
 

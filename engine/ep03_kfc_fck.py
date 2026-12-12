@@ -1,255 +1,294 @@
 """EP03: KFC UK chicken shortage (Feb 2018) and the "FCK" apology ad.
-Sources: CNN Money 2018-02-23 (kfc-apology-ad-shortage-chicken), Fortune 2018-02-23 (kfc-chicken-shortage-apology),
-Fortune 2018-02-20 (kfc-still-shut-uk), HuffPost UK (kfc-apologises_uk_5a8fefece4b01e9e56ba7335).
-Facts: switched delivery to DHL; ~900 UK restaurants; 575 (Fortune) to ~800 (CNN) closed on the Monday -> "more than half";
-"thought to cost GBP 1 million a day" (Fortune); full-page newspaper ad, empty bucket reading FCK,
-"A chicken restaurant without any chicken. It's not ideal."; called a "masterclass in PR crisis management" on Twitter.
-
-All times are absolute (voice time). L = start of each spoken sentence (see content/scripts/ep03_kfc_fck.txt)."""
+Sources: CNN Money (2018-02-23, 2018-03-01), CNBC (2018-02-23), The Star / Reuters (2018-02-24),
+HuffPost UK (2018-02-23), Fortune (2018-02-23).
+Timing: L[i] = start (s) of sentence i in the voice, VEND = end of speech. Scene code uses the global time T.
+"""
 import math
 from tlm import *
 
-TITLE = "Chicken නැති chicken කඩය: KFC 'FCK' සමාව"
+TITLE = "චිකන් නැති චිකන් කඩේ – KFC එකේ FCK ad එක"
 
-# sentence starts (s): 0 hook, 1 question, 2 2018 UK, 3 DHL, 4 no chicken came, 5 ~900 shops >half closed,
-# 6 GBP 1M/day, 7 angry, 8 what did KFC do, 9 sorry not normal, 10 newspaper bucket, 11 FCK, 12 quote,
-# 13 people laughed/shared, 14 masterclass, 15 lesson don't hide, 16 honest fast your style, 17 mistake->marketing,
-# 18 question, 19 comment, 20 next story, 21 follow
-L = [0.2 + 3.0 * i for i in range(22)]
-END = 66.5          # voice end
+# sentence starts (filled from `build.py pauses` once the voice exists)
+# 0 hook | 1 2018 England | 2 changed delivery co | 3 DHL | 4 system broke | 5 >half of 900 closed
+# 6 called police | 7 not an emergency | 8 what did KFC do / no excuse | 9 full page ad | 10 empty bucket, letters, FCK
+# 11 not ideal, apologised | 12 result: world shared | 13 problem -> marketing | 14 don't hide mistakes
+# 15 honest + humour | 16 fast replies -> trust | 17 forgive? comment | 18 next story | 19 follow
+L = [0.0, 2.34, 6.39, 9.17, 10.64, 13.75, 16.3, 19.30, 23.74, 27.2, 29.52, 35.33, 39.82, 43.07, 46.03, 49.20, 52.18, 55.57, 58.9, 62.76]
+VEND = 63.32
+FCK_AT = 33.49        # moment "F C K" is said
 
 
-def bucket(ctx, x, y, s, a=1.0):
-    if s <= 0 or a <= 0: return
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+def s(i): return L[i]
+
+
+# ---------- props ----------
+def drumstick(ctx, x, y, sc, rot=0.0, a=1.0):
+    if sc <= 0 or a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc)
     ctx.push_group()
-    ctx.move_to(-170, -170); ctx.line_to(170, -170); ctx.line_to(125, 190); ctx.line_to(-125, 190); ctx.close_path()
+    ctx.move_to(-20, 60); ctx.line_to(20, 60); ctx.line_to(14, 150); ctx.line_to(-14, 150); ctx.close_path()
     rgba(ctx, C["cream"]); ctx.fill()
-    for i in range(-2, 3):
-        x0, x1 = i * 68 - 17, i * 68 + 17
-        ctx.move_to(x0, -170); ctx.line_to(x1, -170); ctx.line_to(x1 * 0.735, 190); ctx.line_to(x0 * 0.735, 190); ctx.close_path()
-        rgba(ctx, C["maroonL"]); ctx.fill()
-    rrect(ctx, -185, -200, 370, 44, 20); rgba(ctx, C["cream"]); ctx.fill()
-    rrect(ctx, -150, -120, 300, 160, 30); rgba(ctx, C["cream"]); ctx.fill()
+    for bx in (-16, 16):
+        ctx.arc(bx, 160, 18, 0, 6.283); ctx.fill()
+    ctx.save(); ctx.scale(1, 1.15); ctx.arc(0, -20, 100, 0, 6.283); ctx.restore()
+    rgba(ctx, (0.80, 0.47, 0.16)); ctx.fill()
+    for (px, py, r) in [(-40, -50, 14), (20, -80, 11), (45, -10, 13), (-20, 20, 10), (-55, 5, 9), (10, -30, 8)]:
+        ctx.arc(px, py, r, 0, 6.283); rgba(ctx, (0.92, 0.62, 0.25)); ctx.fill()
     ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
     ctx.restore()
 
 
-def drumstick(ctx, x, y, s, rot=0.4):
-    if s <= 0: return
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
-    ctx.save(); ctx.scale(1, 0.82); ctx.arc(0, -40, 110, 0, 6.283); ctx.restore()
-    rgba(ctx, (0.78, 0.46, 0.16)); ctx.fill()
-    rrect(ctx, -22, 40, 44, 120, 20); rgba(ctx, C["cream"]); ctx.fill()
-    for bx in (-22, 22):
-        ctx.arc(bx, 165, 26, 0, 6.283); ctx.fill()
-    ctx.arc(-40, -70, 26, 0, 6.283); rgba(ctx, (0.92, 0.66, 0.30)); ctx.fill()
+def truck(ctx, x, y, sc, label):
+    if sc <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc)
+    rrect(ctx, -230, -150, 320, 200, 16); rgba(ctx, C["gold"]); ctx.fill()
+    rrect(ctx, 90, -90, 130, 140, 20); rgba(ctx, C["maroonL"]); ctx.fill()
+    rrect(ctx, 125, -70, 70, 55, 8); rgba(ctx, (0.55, 0.78, 0.80)); ctx.fill()
+    for wx in (-150, 150):
+        ctx.arc(wx, 60, 42, 0, 6.283); rgba(ctx, C["ink"]); ctx.fill()
+        ctx.arc(wx, 60, 16, 0, 6.283); rgba(ctx, C["grey"]); ctx.fill()
+    ctx.restore()
+    text(ctx, label, x - 70 * sc, y - 50 * sc, 78 * sc, C["ink"])
+
+
+def closed_sign(ctx, x, y, sc, swing=0.0):
+    if sc <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(swing); ctx.scale(sc, sc)
+    ctx.set_line_width(8); rgba(ctx, C["grey"])
+    ctx.move_to(-110, -60); ctx.line_to(0, -150); ctx.line_to(110, -60); ctx.stroke()
+    ctx.arc(0, -150, 12, 0, 6.283); ctx.fill()
+    rrect(ctx, -230, -60, 460, 150, 24); rgba(ctx, C["maroon"]); ctx.fill()
+    ctx.restore()
+    ctx.save(); ctx.translate(x, y); ctx.rotate(swing)
+    text(ctx, "CLOSED", 0, 15 * sc, 100 * sc, C["cream"])
     ctx.restore()
 
 
-def truck(ctx, x, y, s, label="DHL"):
-    if s <= 0: return
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
-    rrect(ctx, -260, -170, 340, 210, 14); rgba(ctx, C["gold"]); ctx.fill()
-    rrect(ctx, 90, -110, 150, 150, 20); rgba(ctx, C["maroonL"]); ctx.fill()
-    rrect(ctx, 130, -90, 85, 60, 10); rgba(ctx, (0.55, 0.78, 0.80)); ctx.fill()
-    for wx in (-170, 0, 170):
-        ctx.arc(wx, 50, 42, 0, 6.283); rgba(ctx, C["ink"]); ctx.fill()
-        ctx.arc(wx, 50, 16, 0, 6.283); rgba(ctx, C["grey"]); ctx.fill()
+def bucket(ctx, x, y, sc, letters="KFC", a=1.0, rot=0.0):
+    """Generic striped chicken bucket with three letters (not the real logo)."""
+    if sc <= 0 or a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc)
+    ctx.push_group()
+    def body():
+        ctx.move_to(-190, -200); ctx.line_to(190, -200); ctx.line_to(145, 220); ctx.line_to(-145, 220); ctx.close_path()
+    body(); rgba(ctx, C["cream"]); ctx.fill()
+    ctx.save(); body(); ctx.clip()
+    for i in range(-4, 5):
+        if i % 2 == 0: continue
+        ctx.rectangle(i * 48 - 24, -210, 48, 440); rgba(ctx, C["mc"]); ctx.fill()
     ctx.restore()
-    text(ctx, label, x - 90 * s, y - 65 * s, 110 * s, C["maroon"])
-
-
-def cross(ctx, x, y, r, k, col=None):
-    if k <= 0: return
-    ctx.set_line_width(30); ctx.set_line_cap(cairo.LINE_CAP_ROUND); rgba(ctx, col or C["maroonL"])
-    ctx.move_to(x - r, y - r); ctx.line_to(x - r + 2 * r * min(1, k * 2), y - r + 2 * r * min(1, k * 2)); ctx.stroke()
-    if k > 0.5:
-        q = (k - 0.5) * 2
-        ctx.move_to(x + r, y - r); ctx.line_to(x + r - 2 * r * q, y - r + 2 * r * q); ctx.stroke()
-
-
-def mini_shop(ctx, x, y, s, closed):
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
-    rrect(ctx, -50, -40, 100, 80, 8); rgba(ctx, C["cream"] if closed < 0.5 else (0.30, 0.32, 0.33)); ctx.fill()
-    rrect(ctx, -58, -62, 116, 30, 8); rgba(ctx, C["maroonL"] if closed < 0.5 else (0.22, 0.24, 0.25)); ctx.fill()
-    rrect(ctx, -14, -5, 28, 45, 4); rgba(ctx, C["teal"] if closed < 0.5 else C["ink"]); ctx.fill()
+    rrect(ctx, -205, -235, 410, 50, 20); rgba(ctx, C["cream"]); ctx.fill()
+    ctx.save(); ctx.scale(1, 0.25); ctx.arc(0, -860, 185, 0, 6.283); ctx.restore()
+    rgba(ctx, (0.25, 0.10, 0.08)); ctx.fill()          # empty inside
+    rrect(ctx, -150, -60, 300, 150, 30); rgba(ctx, C["cream"]); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    text(ctx, letters, 0, 15 * sc, 120 * sc, C["mc"], a)
     ctx.restore()
 
 
-def newspaper(ctx, x, y, s, rot=-0.04):
-    if s <= 0: return
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
-    rrect(ctx, -380, -470, 760, 940, 14); rgba(ctx, (0.93, 0.92, 0.88)); ctx.fill()
-    rgba(ctx, (0.70, 0.70, 0.68))
-    ctx.rectangle(-340, -440, 680, 10); ctx.fill()
+def newspaper(ctx, x, y, sc, a=1.0):
+    if sc <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc)
+    rrect(ctx, -330, -430, 660, 860, 14); rgba(ctx, (0.93, 0.92, 0.88), a); ctx.fill()
+    rgba(ctx, (0.75, 0.74, 0.70), a)
+    for i in range(3):
+        rrect(ctx, -290, 290 + i * 36, 580, 16, 8); ctx.fill()
+    rrect(ctx, -300, -400, 600, 600, 10); rgba(ctx, C["mc"], a); ctx.fill()
     ctx.restore()
 
 
-def angry_bubble(ctx, x, y, s):
-    if s <= 0: return
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
-    rrect(ctx, -110, -70, 220, 140, 40); rgba(ctx, C["maroonL"]); ctx.fill()
-    ctx.move_to(-40, 60); ctx.line_to(-80, 120); ctx.line_to(0, 66); ctx.close_path(); ctx.fill()
+def police_phone(ctx, x, y, sc, T, ring):
+    if sc <= 0: return
+    sh = math.sin(T * 45) * 0.06 * ring
+    phone(ctx, x, y, sc, rot=sh)
+    ctx.save(); ctx.translate(x, y); ctx.rotate(sh)
+    text(ctx, "POLICE", 0, -60 * sc, 70 * sc, C["ink"])
+    ctx.arc(0, 70 * sc, 55 * sc, 0, 6.283); rgba(ctx, (0.25, 0.70, 0.35)); ctx.fill()
     ctx.restore()
-    text(ctx, "#!@?", x, y, 70 * s, C["cream"])
+    if ring > 0:
+        ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for k in range(3):
+            ph = (T * 1.6 + k / 3) % 1
+            rgba(ctx, C["gold"], (1 - ph) * ring)
+            for sd in (-1, 1):
+                ctx.arc(x, y - 40 * sc, (150 + 120 * ph) * sc, -math.pi / 2 + sd * 0.9 - 0.35, -math.pi / 2 + sd * 0.9 + 0.35)
+                ctx.stroke()
 
 
-def heart(ctx, x, y, s, col):
-    if s <= 0: return
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
-    ctx.move_to(0, 60); ctx.curve_to(-120, -20, -60, -110, 0, -50); ctx.curve_to(60, -110, 120, -20, 0, 60)
-    rgba(ctx, col); ctx.fill(); ctx.restore()
+def share_burst(ctx, x, y, T, k):
+    for i in range(8):
+        ang = i * math.pi / 4 + T * 0.4
+        r = 330 * eout(k)
+        px, py = x + math.cos(ang) * r, y + math.sin(ang) * r
+        ctx.arc(px, py, 46 * k, 0, 6.283); rgba(ctx, C["tealL"] if i % 2 else C["maroonL"], k); ctx.fill()
+        # little share arrow
+        ctx.save(); ctx.translate(px, py); ctx.rotate(ang)
+        ctx.move_to(-14, 0); ctx.line_to(14, 0); ctx.move_to(4, -10); ctx.line_to(14, 0); ctx.line_to(4, 10)
+        ctx.set_line_width(6); rgba(ctx, C["cream"], k); ctx.stroke(); ctx.restore()
 
 
-def S1(ctx, t, T, d):  # hook: a chicken shop with no chicken. imagine?
-    shop(ctx, W / 2, 1050, 1.6 * pop(T, L[0]), "CHICKEN", C["maroonL"])
-    text(ctx, "NO CHICKEN", W / 2, 470, 140, C["gold"], seg(T, L[0] + 0.9, L[0] + 1.1), pop(T, L[0] + 0.9), stroke=C["ink"], sw=12)
-    cross(ctx, W / 2, 1040, 140, seg(T, L[0] + 1.0, L[0] + 1.5))
-    if T > L[1]:
-        qmark(ctx, 880, 760, 1.4 * pop(T, L[1]), 1)
+def heart(ctx, x, y, sc, a=1.0):
+    if sc <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc)
+    ctx.move_to(0, 60); ctx.curve_to(-140, -30, -70, -140, 0, -70); ctx.curve_to(70, -140, 140, -30, 0, 60)
+    ctx.close_path(); rgba(ctx, C["maroonL"], a); ctx.fill()
+    ctx.restore()
 
 
-def S2(ctx, t, T, d):  # 2018 UK, new delivery partner DHL, first week no chicken
-    text(ctx, "UK  2018", W / 2, 470, 130, C["cream"], seg(T, L[2], L[2] + 0.2), pop(T, L[2]))
-    pill_text(ctx, "KFC", W / 2, 650, 80, C["cream"], C["maroon"], seg(T, L[2] + 0.5, L[2] + 0.7), pop(T, L[2] + 0.5), padx=50)
-    if T > L[3] - 0.2:
-        drive = eout(seg(T, L[3] - 0.2, L[3] + 0.9))
-        stall = math.sin(T * 30) * 6 * seg(T, L[4], L[4] + 0.2)
-        truck(ctx, -300 + 830 * drive + stall, 1060, 1.3)
-        pill_text(ctx, "NEW DELIVERY PARTNER", W / 2, 1340, 58, C["ink"], C["gold"], seg(T, L[3], L[3] + 0.2), pop(T, L[3]), padx=36)
-    if T > L[4]:
-        a = seg(T, L[4], L[4] + 0.2)
-        rgba(ctx, C["bg2"], 0.75 * a); ctx.rectangle(0, 0, W, H); ctx.fill()
-        drumstick(ctx, W / 2, 1000, 1.3 * pop(T, L[4]))
-        cross(ctx, W / 2, 990, 190, seg(T, L[4] + 0.5, L[4] + 1.0))
-        text(ctx, "NO CHICKEN", W / 2, 1400, 120, C["gold"], seg(T, L[4] + 0.5, L[4] + 0.7), pop(T, L[4] + 0.5), stroke=C["ink"], sw=10)
+# ---------- scenes (T = global time) ----------
+def S1(ctx, t, T, d):   # hook: a chicken shop with no chicken?  -> 2018, England
+    shop(ctx, W / 2, 1080, 1.55 * pop(T, 0.05), "KFC", C["mc"])
+    if T > 0.6:
+        drumstick(ctx, W / 2 + 260 * eio(seg(T, 0.9, 1.8)) + 120, 1250 - 500 * eio(seg(T, 0.9, 1.8)),
+                  0.8, rot=T * 3, a=1 - seg(T, 1.5, 1.9))
+    text(ctx, "NO CHICKEN?", W / 2, 470, 140, C["gold"], seg(T, 0.2, 0.4), pop(T, 0.2), stroke=C["ink"], sw=12)
+    pill_text(ctx, "2018  •  ENGLAND", W / 2, 660, 66, C["cream"], C["maroon"], seg(T, s(1), s(1) + 0.2), pop(T, s(1)))
 
 
-def S3(ctx, t, T, d):  # ~900 shops, more than half closed; GBP 1M a day; angry customers
-    if T < L[7] - 0.1:
-        k = pop(T, L[5])
-        text(ctx, "~900 SHOPS", W / 2, 470, 130, C["cream"], seg(T, L[5], L[5] + 0.2), k)
-        for i in range(30):
-            r, c = divmod(i, 6)
-            closed = 1 if (i * 7) % 30 < 17 and T > L[5] + 1.2 + (i % 6) * 0.08 else 0
-            mini_shop(ctx, 160 + c * 152, 720 + r * 140, 0.95 * pop(T, L[5] + 0.1 + i * 0.015), closed)
-        pill_text(ctx, "MORE THAN HALF CLOSED", W / 2, 1480, 60, C["cream"], C["maroonL"], seg(T, L[5] + 1.6, L[5] + 1.8), pop(T, L[5] + 1.6), padx=36)
-        if T > L[6]:
-            a = seg(T, L[6], L[6] + 0.2)
-            rgba(ctx, C["bg2"], 0.85 * a); ctx.rectangle(0, 0, W, H); ctx.fill()
-            glow(ctx, W / 2, 1000, 450, C["maroonL"], 0.25 * a)
-            text(ctx, "£1 MILLION", W / 2, 960, 170, C["gold"], a, pop(T, L[6] + 0.1), stroke=C["ink"], sw=12)
-            text(ctx, "LOSS A DAY", W / 2, 1130, 90, C["cream"], seg(T, L[6] + 0.6, L[6] + 0.8))
+def S2(ctx, t, T, d):   # changed delivery company -> DHL -> system broke -> more than half of 900 closed
+    if T < s(5):
+        k = eio(seg(T, s(2) + 0.2, s(3) + 0.6))
+        truck(ctx, -300 + (W / 2 + 300) * k, 1050, 1.2, "")
+        text(ctx, "NEW DELIVERY", W / 2, 470, 110, C["cream"], seg(T, s(2) + 0.1, s(2) + 0.3), pop(T, s(2) + 0.1))
+        pill_text(ctx, "DHL", W / 2, 680, 96, C["ink"], C["gold"], seg(T, s(3), s(3) + 0.2), pop(T, s(3)), padx=50)
+        if T > s(4):
+            kk = seg(T, s(4) + 0.3, s(4) + 0.6)
+            ctx.set_line_width(28); ctx.set_line_cap(cairo.LINE_CAP_ROUND); rgba(ctx, C["maroonL"], kk)
+            ctx.move_to(W / 2 - 220, 870); ctx.line_to(W / 2 - 220 + 440 * kk, 870 + 360 * kk); ctx.stroke()
+            ctx.move_to(W / 2 + 220, 870); ctx.line_to(W / 2 + 220 - 440 * kk, 870 + 360 * kk); ctx.stroke()
+            text(ctx, "SYSTEM CRASHED", W / 2, 1380, 90, C["maroonL"], kk, pop(T, s(4) + 0.3), stroke=C["ink"], sw=8)
         return
-    text(ctx, "ANGRY CUSTOMERS", W / 2, 470, 110, C["maroonL"], seg(T, L[7], L[7] + 0.2), pop(T, L[7]), stroke=C["ink"], sw=8)
-    for i, (px, py) in enumerate([(300, 1250), (540, 1300), (780, 1250)]):
-        person(ctx, px, py, 1.5 * pop(T, L[7] + 0.1 + i * 0.1), [C["tealL"], C["gold"], C["maroonL"]][i], T)
-    for i, (bx, by) in enumerate([(250, 860), (560, 760), (830, 900)]):
-        angry_bubble(ctx, bx, by + math.sin(T * 5 + i) * 8, 1.0 * pop(T, L[7] + 1.0 + i * 0.25))
+    u = T - s(5)
+    text(ctx, "900", W / 2, 520, 200, C["gold"], seg(u, 0.0, 0.2), pop(u, 0.0), stroke=C["ink"], sw=12)
+    text(ctx, "RESTAURANTS", W / 2, 680, 80, C["cream"], seg(u, 0.1, 0.3))
+    for i in range(6):
+        cx, cy = 260 + (i % 3) * 280, 960 + (i // 3) * 330
+        shop(ctx, cx, cy, 0.55 * pop(u, 0.1 + i * 0.08), "", C["mc"])
+        if i < 4:
+            closed_sign(ctx, cx, cy + 40, 0.42 * pop(u, 1.2 + i * 0.25), swing=math.sin(T * 3 + i) * 0.08)
+    pill_text(ctx, "MORE THAN HALF CLOSED", W / 2, 1580, 58, C["cream"], C["maroon"], seg(u, 1.4, 1.6), pop(u, 1.4))
 
 
-def S4(ctx, t, T, d):  # what did KFC do? sorry, not the normal way. newspaper ad, bucket, FCK, quote
-    if T < L[10] - 0.1:
-        text(ctx, "WHAT DID", W / 2, 700, 130, C["cream"], seg(T, L[8], L[8] + 0.2), pop(T, L[8]))
-        text(ctx, "KFC DO?", W / 2, 860, 150, C["gold"], seg(T, L[8] + 0.4, L[8] + 0.6), pop(T, L[8] + 0.4), stroke=C["ink"], sw=10)
-        if T > L[9]:
-            pill_text(ctx, "SORRY", W / 2, 1150, 100, C["cream"], C["maroon"], seg(T, L[9], L[9] + 0.2), pop(T, L[9]), padx=60)
-            text(ctx, "NOT THE NORMAL WAY", W / 2, 1360, 74, C["gold"], seg(T, L[9] + 1.2, L[9] + 1.4), pop(T, L[9] + 1.2))
+def S3(ctx, t, T, d):   # angry customers called the police -> "not an emergency"
+    ring = seg(T, s(6) + 0.3, s(6) + 0.5) * (1 - seg(T, s(7), s(7) + 0.3))
+    police_phone(ctx, W / 2, 1050, 1.3 * pop(T, s(6) + 0.1), T, ring)
+    text(ctx, "THEY CALLED", W / 2, 440, 110, C["cream"], seg(T, s(6) + 0.1, s(6) + 0.3), pop(T, s(6) + 0.1))
+    text(ctx, "THE POLICE!", W / 2, 580, 130, C["maroonL"], seg(T, s(6) + 0.6, s(6) + 0.8), pop(T, s(6) + 0.6), stroke=C["ink"], sw=10)
+    pill_text(ctx, "NOT AN EMERGENCY", W / 2, 1460, 70, C["ink"], C["gold"], seg(T, s(7) + 0.6, s(7) + 0.8), pop(T, s(7) + 0.6))
+
+
+def S4(ctx, t, T, d):   # no excuses -> full page ad -> empty bucket, KFC -> FCK -> "not ideal", sorry
+    if T < s(9):
+        text(ctx, "WHAT DID", W / 2, 700, 130, C["cream"], seg(T, s(8), s(8) + 0.2), pop(T, s(8)))
+        text(ctx, "THEY DO?", W / 2, 860, 130, C["gold"], seg(T, s(8) + 0.3, s(8) + 0.5), pop(T, s(8) + 0.3), stroke=C["ink"], sw=10)
+        pill_text(ctx, "NO EXCUSES", W / 2, 1150, 80, C["cream"], C["maroon"], seg(T, s(8) + 1.9, s(8) + 2.1), pop(T, s(8) + 1.9))
         return
-    newspaper(ctx, W / 2, 1000, 1.0 * pop(T, L[10], 0.5))
-    pill_text(ctx, "FULL PAGE AD", W / 2, 400, 70, C["cream"], C["teal"], seg(T, L[10], L[10] + 0.2), pop(T, L[10]))
-    bucket(ctx, W / 2, 900, 1.25 * pop(T, L[10] + 1.0))
-    # letters: K F C -> F C K
-    k = eio(seg(T, L[11] + 0.3, L[11] + 1.3))
-    if T > L[10] + 1.2:
-        la = seg(T, L[10] + 1.2, L[10] + 1.4)
-        xs = {"K": (-120, 120), "F": (0, -120), "C": (120, 0)}
-        for ch, (x0, x1) in xs.items():
-            x = W / 2 + x0 + (x1 - x0) * k
-            yy = 850 - math.sin(math.pi * k) * (90 if ch == "K" else 0)
-            text(ctx, ch, x, yy, 150, C["ink"], la)
-    if T > L[11] + 1.3:
-        glow(ctx, W / 2, 850, 380, C["gold"], 0.25 * (1 - seg(T, L[11] + 1.3, L[11] + 2.5)))
-    if T > L[12]:
-        a = seg(T, L[12], L[12] + 0.3)
-        text(ctx, "A CHICKEN RESTAURANT", W / 2, 1220, 64, C["ink"], a)
-        text(ctx, "WITHOUT ANY CHICKEN.", W / 2, 1300, 64, C["ink"], seg(T, L[12] + 1.0, L[12] + 1.3))
-        text(ctx, "IT'S NOT IDEAL.", W / 2, 1400, 70, C["maroonL"], seg(T, L[12] + 2.2, L[12] + 2.4), pop(T, L[12] + 2.2))
+    text(ctx, "FULL PAGE AD", W / 2, 390, 100, C["cream"], seg(T, s(9), s(9) + 0.2), pop(T, s(9)))
+    newspaper(ctx, W / 2, 1060, 1.05 * pop(T, s(9) + 0.1))
+    if T > s(10):
+        swap = eio(seg(T, FCK_AT - 0.5, FCK_AT))
+        letters = "KFC" if swap < 0.5 else "FCK"
+        sq = abs(math.cos(swap * math.pi))
+        ctx.save(); ctx.translate(W / 2, 1000); ctx.scale(max(sq, 0.02), 1); ctx.translate(-W / 2, -1000)
+        bucket(ctx, W / 2, 1000, 1.05 * pop(T, s(10)), letters)
+        ctx.restore()
+        if T > FCK_AT:
+            glow(ctx, W / 2, 1000, 500, C["gold"], 0.25 * seg(T, FCK_AT, FCK_AT + 0.4))
+    pill_text(ctx, "NOT IDEAL. SORRY.", W / 2, 1600, 66, C["ink"], C["gold"], seg(T, s(11) + 1.6, s(11) + 1.8), pop(T, s(11) + 1.6))
 
 
-def S5(ctx, t, T, d):  # people laughed & shared; PR masterclass; lesson
-    if T < L[15] - 0.1:
-        text(ctx, "SHARED", W / 2, 470, 140, C["gold"], seg(T, L[13] + 0.8, L[13] + 1.0), pop(T, L[13] + 0.8), stroke=C["ink"], sw=10)
-        phone(ctx, W / 2, 1000, 1.5 * pop(T, L[13]))
-        for i in range(7):
-            p = ((T - L[13]) * 0.6 + i / 7) % 1
-            if T > L[13] + 0.3:
-                heart(ctx, W / 2 + math.sin(i * 2.3) * 130 + 60, 1250 - p * 520, 0.5 * (1 - p) + 0.1, [C["maroonL"], C["gold"], C["tealL"]][i % 3])
-        if T > L[14]:
-            a = seg(T, L[14], L[14] + 0.2)
-            rgba(ctx, C["bg2"], 0.85 * a); ctx.rectangle(0, 0, W, H); ctx.fill()
-            medal(ctx, W / 2, 1000, 1.0 * pop(T, L[14] + 0.1))
-            text(ctx, "PR MASTERCLASS", W / 2, 1400, 100, C["gold"], seg(T, L[14] + 1.2, L[14] + 1.4), pop(T, L[14] + 1.2), stroke=C["ink"], sw=10)
-        return
-    if T < L[17] - 0.1:
-        text(ctx, "DON'T HIDE IT", W / 2, 470, 130, C["cream"], seg(T, L[15] + 0.6, L[15] + 0.8), pop(T, L[15] + 0.6))
-        items = [("HONEST", L[16]), ("FAST", L[16] + 1.0), ("YOUR STYLE", L[16] + 2.0)]
-        for i, (s, at) in enumerate(items):
-            y = 820 + i * 220; kk = pop(T, at)
-            if kk > 0:
-                rrect(ctx, W / 2 - 380, y - 75, 760, 150, 40); rgba(ctx, C["cream"], min(1, kk)); ctx.fill()
-                text(ctx, s, W / 2 + 30, y, 74, C["teal"], min(1, kk), kk)
-                ctx.arc(W / 2 - 310, y, 34, 0, 6.283); rgba(ctx, C["maroon"], min(1, kk)); ctx.fill()
-        return
-    text(ctx, "MISTAKE", W / 2, 760, 140, C["cream"], seg(T, L[17], L[17] + 0.2), pop(T, L[17]))
-    text(ctx, "↓", W / 2, 930, 120, C["gold"], seg(T, L[17] + 0.5, L[17] + 0.7), font="Poppins", bold=True)
-    glow(ctx, W / 2, 1110, 420, C["gold"], 0.25 * seg(T, L[17] + 1.0, L[17] + 1.4))
-    text(ctx, "MARKETING", W / 2, 1110, 160, C["gold"], seg(T, L[17] + 1.0, L[17] + 1.2), pop(T, L[17] + 1.0), stroke=C["ink"], sw=12)
+def S5(ctx, t, T, d):   # the world shared it -> problem became marketing
+    k = seg(T, s(12) + 1.2, s(12) + 2.0)
+    share_burst(ctx, W / 2, 1000, T, k * (1 - 0.0))
+    bucket(ctx, W / 2, 1000, 0.75 * pop(T, s(12)), "FCK")
+    text(ctx, "THE WORLD", W / 2, 420, 120, C["cream"], seg(T, s(12) + 1.1, s(12) + 1.3), pop(T, s(12) + 1.1))
+    text(ctx, "SHARED IT", W / 2, 560, 120, C["gold"], seg(T, s(12) + 1.8, s(12) + 2.0), pop(T, s(12) + 1.8), stroke=C["ink"], sw=10)
+    if T > s(13):
+        pill_text(ctx, "PROBLEM", 300, 1500, 64, C["cream"], C["maroon"], seg(T, s(13), s(13) + 0.2), pop(T, s(13)))
+        text(ctx, "→", W / 2, 1500, 90, C["cream"], seg(T, s(13) + 0.6, s(13) + 0.8), font="Poppins", bold=True)
+        pill_text(ctx, "MARKETING", 790, 1500, 64, C["ink"], C["gold"], seg(T, s(13) + 1.0, s(13) + 1.2), pop(T, s(13) + 1.0))
 
 
-def S6(ctx, t, T, d):  # question, comment, next story, follow
-    if T < L[20] - 0.1:
-        k = pop(T, L[18]) * (1 - seg(T, L[20] - 0.4, L[20] - 0.1))
+def S6(ctx, t, T, d):   # lesson: don't hide -> honest + humour -> fast replies = trust
+    text(ctx, "MADE A MISTAKE?", W / 2, 440, 100, C["cream"], seg(T, s(14), s(14) + 0.2), pop(T, s(14)))
+    text(ctx, "DON'T HIDE IT", W / 2, 590, 120, C["gold"], seg(T, s(14) + 1.0, s(14) + 1.2), pop(T, s(14) + 1.0), stroke=C["ink"], sw=10)
+    items = [("HONEST", s(15) + 0.1), ("HUMOUR", s(15) + 1.2), ("FAST REPLIES", s(16) + 0.2)]
+    for i, (lab, at) in enumerate(items):
+        y = 850 + i * 210
+        k = pop(T, at)
+        if k > 0:
+            rrect(ctx, W / 2 - 380, y - 70, 760, 140, 40); rgba(ctx, C["cream"], min(1, k)); ctx.fill()
+            ctx.arc(W / 2 - 310, y, 32, 0, 6.283); rgba(ctx, C["maroon"], min(1, k)); ctx.fill()
+            text(ctx, lab, W / 2 + 30, y, 70, C["teal"], min(1, k), k)
+    if T > s(16) + 2.0:
+        heart(ctx, W / 2 - 120, 1530, 0.8 * pop(T, s(16) + 2.0) * (1 + 0.06 * math.sin(T * 6)))
+        text(ctx, "TRUST", W / 2 + 110, 1520, 100, C["gold"], seg(T, s(16) + 2.1, s(16) + 2.3), stroke=C["ink"], sw=8)
+
+
+def S7(ctx, t, T, d):   # forgive them? comment -> next story -> follow / end card
+    if T < s(18):
+        a = 1 - seg(T, s(18) - 0.3, s(18))
+        k = pop(T, s(17)) * a
         ctx.save(); ctx.translate(W / 2, 950); ctx.scale(max(k, 1e-3), max(k, 1e-3))
-        rrect(ctx, -400, -230, 800, 400, 60); rgba(ctx, C["cream"]); ctx.fill()
+        rrect(ctx, -380, -230, 760, 400, 60); rgba(ctx, C["cream"]); ctx.fill()
         ctx.move_to(-180, 160); ctx.line_to(-260, 290); ctx.line_to(-60, 160); ctx.close_path(); ctx.fill()
         ctx.restore()
-        if k > 0.02:
-            text(ctx, "YOUR MISTAKE?", W / 2, 880, 90 * k, C["maroon"])
-            for i in range(3):
-                yy = 1010 - abs(math.sin(T * 6 + i * 0.8)) * 22
-                rgba(ctx, C["teal"], min(1, k)); ctx.arc(W / 2 - 70 + i * 70, yy, 22 * k, 0, 6.283); ctx.fill()
-        pill_text(ctx, "COMMENT", W / 2, 470, 80, C["cream"], C["maroon"], seg(T, L[19], L[19] + 0.2) * (1 - seg(T, L[20] - 0.4, L[20] - 0.1)), pop(T, L[19]))
+        if k > 0.05:
+            text(ctx, "WOULD YOU", W / 2, 860, 84 * k, C["maroon"])
+            text(ctx, "FORGIVE THEM?", W / 2, 970, 84 * k, C["maroon"])
+        pill_text(ctx, "COMMENT", W / 2, 470, 80, C["cream"], C["maroon"], seg(T, s(17) + 2.4, s(17) + 2.6) * a, pop(T, s(17) + 2.4))
         return
-    if T < L[21] - 0.1:
-        a = 1 - seg(T, L[21] - 0.4, L[21] - 0.1)
-        text(ctx, "NEXT STORY", W / 2, 470, 90, C["gold"], seg(T, L[20], L[20] + 0.2) * a, pop(T, L[20]))
-        ctx.save(); ctx.translate(W / 2, 950); k = pop(T, L[20] + 0.2) * a; ctx.scale(max(k, 1e-3), max(k, 1e-3))
+    if T < s(19):
+        a = 1 - seg(T, s(19) - 0.3, s(19))
+        text(ctx, "NEXT STORY", W / 2, 470, 90, C["gold"], seg(T, s(18), s(18) + 0.2) * a, pop(T, s(18)))
+        ctx.save(); ctx.translate(W / 2, 950); k = pop(T, s(18) + 0.2) * a; ctx.scale(max(k, 1e-3), max(k, 1e-3))
         rrect(ctx, -420, -230, 840, 460, 50); rgba(ctx, C["ink"], 0.85); ctx.fill()
         ctx.restore()
-        text(ctx, "YOUR NAME", W / 2, 880, 110, C["cream"], seg(T, L[20] + 0.8, L[20] + 1.0) * a)
-        text(ctx, "ON A BOTTLE?", W / 2, 1020, 110, C["gold"], seg(T, L[20] + 1.3, L[20] + 1.5) * a, pop(T, L[20] + 1.3))
+        text(ctx, "YOUR NAME", W / 2, 880, 100, C["cream"], seg(T, s(18) + 0.4, s(18) + 0.6) * a)
+        text(ctx, "ON A BOTTLE?", W / 2, 1020, 100, C["gold"], seg(T, s(18) + 0.9, s(18) + 1.1) * a, pop(T, s(18) + 0.9))
         return
-    end_card(ctx, T - L[21] + 0.1, T)
+    end_card(ctx, T - s(19), T)
 
 
-def build():
-    cuts = [0, L[2] - 0.15, L[5] - 0.15, L[8] - 0.15, L[13] - 0.15, L[18] - 0.15, END + 2.0]
-    fns = [S1, S2, S3, S4, S5, S6]
-    return [(f"s{i + 1}", fns[i], cuts[i + 1] - cuts[i]) for i in range(6)], cuts
+def THUMB(ctx):
+    """Post cover / thumbnail (1080x1920)."""
+    bg(ctx, 3.0)
+    glow(ctx, W / 2, 1060, 560, C["gold"], 0.28)
+    pill_text(ctx, "BUSINESS KATHA  •  EP 03", W / 2, 330, 48, C["cream"], C["maroon"], padx=40)
+    text(ctx, "A CHICKEN SHOP", W / 2, 500, 120, C["cream"], stroke=C["ink"], sw=10)
+    text(ctx, "WITH NO CHICKEN", W / 2, 650, 120, C["gold"], stroke=C["ink"], sw=12)
+    bucket(ctx, W / 2, 1110, 1.15, "FCK", rot=-0.06)
+    drumstick(ctx, 220, 1380, 0.75, rot=-0.6, a=0.9)
+    closed_sign(ctx, 820, 1400, 0.6, swing=0.12)
+    pill_text(ctx, "THE BEST APOLOGY EVER", W / 2, 1600, 56, C["ink"], C["gold"], padx=40)
 
 
-SCENES, CUTS = build()
+def _scenes():
+    cuts = [0.0, s(2), s(6), s(8), s(12), s(14), s(17)]
+    names = [("s1", S1), ("s2", S2), ("s3", S3), ("s4", S4), ("s5", S5), ("s6", S6), ("s7", S7)]
+    end = s(19) + 4.4
+    out = []
+    for i, (n, f) in enumerate(names):
+        a = cuts[i] - (0.15 if i else 0)
+        b = (cuts[i + 1] - 0.15) if i + 1 < len(cuts) else max(end, VEND + 1.6)
+        out.append((n, f, round(b - a, 3)))
+    return out
 
-SFX = ([(c, "whoosh", 1, .35) for c in CUTS[:-1]] +
-       [(L[0] + 0.1, "pop", 1, 900), (L[0] + 1.0, "thump", .8, None), (L[1], "boing", .8, None),
-        (L[2], "pop", 1, 800), (L[3], "whoosh", .7, .5), (L[4], "impact", .8, None),
-        (L[5], "pop", 1, 900), (L[5] + 1.3, "thump", .7, None), (L[6] + 0.1, "impact", .9, None), (L[6] + 0.15, "ding", .8, 1568),
-        (L[7] + 1.0, "pop", 1, 700), (L[7] + 1.25, "pop", 1, 800), (L[7] + 1.5, "pop", 1, 900),
-        (L[8] + 0.4, "pop", 1, 800), (L[9], "pop", 1, 1000),
-        (L[10], "whoosh", .8, .4), (L[10] + 1.0, "pop", 1, 700), (L[11] + 1.3, "impact", .9, None), (L[11] + 1.35, "ding", 1, 1320),
-        (L[12] + 2.2, "pop", 1, 1100), (L[13] + 0.8, "ding", .8, 1568), (L[14] + 0.1, "impact", .7, None),
-        (L[15] + 0.6, "thump", .8, None), (L[16], "pop", 1, 700), (L[16] + 1.0, "pop", 1, 850), (L[16] + 2.0, "pop", 1, 1000),
-        (L[17] + 1.0, "ding", 1, 1760), (L[18], "pop", 1, 700), (L[20] + 1.3, "pop", 1, 900),
-        (L[21] - 0.1, "whoosh", 1, .4), (L[21] + 0.4, "ding", .7, 1760)])
+
+SCENES = _scenes()
+
+SFX = [(0.05, "whoosh", 1, .35), (0.25, "pop", 1, 900), (1.0, "boing", .8, None),
+       (s(1), "pop", 1, 1100),
+       (s(2) - 0.1, "whoosh", 1, .35), (s(3), "pop", 1, 1000), (s(4) + 0.3, "impact", .9, None),
+       (s(5) - 0.1, "whoosh", .8, .4), (s(5), "pop", 1, 800), (s(5) + 1.2, "pop", .8, 600), (s(5) + 1.4, "ding", .7, 1320),
+       (s(6) - 0.1, "whoosh", 1, .35), (s(6) + 0.6, "impact", .8, None), (s(7) + 0.6, "pop", 1, 900),
+       (s(8) - 0.1, "whoosh", 1, .35), (s(8) + 1.9, "pop", 1, 1000),
+       (s(9), "whoosh", .8, .45), (s(10), "pop", 1, 800), (FCK_AT, "impact", 1, None), (FCK_AT + 0.05, "ding", .9, 1568),
+       (s(11) + 1.6, "pop", 1, 1100),
+       (s(12) - 0.1, "whoosh", 1, .35), (s(12) + 1.8, "ding", .8, 1320), (s(13) + 1.0, "pop", 1, 1000),
+       (s(14) - 0.1, "whoosh", 1, .35), (s(15) + 0.1, "pop", 1, 900), (s(15) + 1.2, "pop", 1, 1000), (s(16) + 0.2, "pop", 1, 1100),
+       (s(16) + 2.1, "ding", .8, 1568),
+       (s(17) - 0.1, "whoosh", 1, .35), (s(17) + 2.4, "pop", 1, 900),
+       (s(18), "whoosh", .8, .4), (s(19), "whoosh", 1, .4), (s(19) + 0.6, "ding", .7, 1760)]
