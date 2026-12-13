@@ -16,7 +16,8 @@
       "facebook": "posted",
       "instagram": "posted",
       "tiktok": "posted",
-      "thumbnail": "thumbnails/ep01-burger-king.jpg"
+      "thumbnail": "thumbnails/ep01-burger-king.jpg",
+      "facebook_cover_photo_post": "872818129252854_122164233369152143"
     },
     {
       "date": "2026-12-11",
@@ -28,7 +29,8 @@
       "facebook": "posted",
       "instagram": "posted",
       "tiktok": "scheduled",
-      "thumbnail": "thumbnails/ep02-dollar-shave.jpg"
+      "thumbnail": "thumbnails/ep02-dollar-shave.jpg",
+      "facebook_cover_photo_post": "872818129252854_122164233477152143"
     },
     {
       "date": "2026-12-12",
@@ -40,7 +42,8 @@
       "approved": true,
       "facebook": "posted",
       "instagram": "posted",
-      "tiktok": "scheduled"
+      "tiktok": "scheduled",
+      "facebook_cover_photo_post": "872818129252854_122164233561152143"
     },
     {
       "date": "2026-12-12",
@@ -52,7 +55,8 @@
       "approved": true,
       "facebook": "posted",
       "instagram": "posted",
-      "tiktok": "scheduled"
+      "tiktok": "scheduled",
+      "facebook_cover_photo_post": "872818129252854_122164233657152143"
     },
     {
       "date": "2026-12-13",
