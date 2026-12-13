@@ -9,8 +9,8 @@ check every figure with real sources before it goes in a script.
 | 2026-12-11 | B 20:00 | 02 | Dollar Shave Club launch video | A tiny-budget video that built a huge company | Content beats budget (social media) | ready |
 | 2026-12-12 | A 12:30 | 03 | KFC UK chicken shortage, "FCK" apology ad | A chicken shop with no chicken | Turn a mistake into great marketing | ready |
 | 2026-12-12 | B 20:00 | 04 | Coca-Cola "Share a Coke" | What happened when bottles got people's names | The customer's name grabs attention | ready |
-| 2026-12-13 | A 12:30 | 05 | Red Bull Stratos jump | Why jump from space to sell a drink? | Sell the story, not the product | todo |
-| 2026-12-13 | B 20:00 | 06 | The IKEA effect | Why we value what we build ourselves | Get customers involved | todo |
+| 2026-12-13 | A 12:30 | 05 | Red Bull Stratos jump | Why jump from space to sell a drink? | Sell the story, not the product | ready |
+| 2026-12-13 | B 20:00 | 06 | The IKEA effect | Why we value what we build ourselves | Get customers involved | ready |
 | 2026-12-14 | A 12:30 | 07 | Spotify Wrapped | Users share your ad for free | Give customers something to share | todo |
 | 2026-12-14 | B 20:00 | 08 | Domino's "our pizza was bad" turnaround | A company that said its own product was bad | Honesty builds trust | todo |
 | 2026-12-15 | A 12:30 | 09 | Airbnb cereal boxes | How selling cereal saved the company | Survive by being creative | todo |
