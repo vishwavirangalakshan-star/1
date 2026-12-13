@@ -33,6 +33,13 @@ mixed with English, short and clear. Time zone: Asia/Colombo (UTC+05:30).
 
 ## A. Morning production run (07:00)
 
+**Chrome profile (user's request, 2026-12-13):** when several Chrome browsers are connected, use the **TownLight** profile
+(shows as "VISHWA", deviceId 685ec9b7-bc6e-4ee4-8e5f-d1fc521cc372) for AI Studio and TikTok Studio. It is signed in to the
+TownLight TikTok account (#townlightmedia in hashtag history). It is not signed in to Meta Business Suite.
+**Covers on every platform (user's request, 2026-12-13):** TikTok via Edit cover, Instagram via `cover_url`. Facebook `create_reel`
+has no cover parameter; a custom Facebook cover needs Meta Business Suite in Chrome, signed in to the Page.
+
+
 1. **Setup.** `add_repo` vishwavirangalakshan-star/1 with push access, clone it as add_repo says,
    `pip install --break-system-packages cairocffi`. Check `ffmpeg` exists.
 2. **Topics.** In `content/week1.md` take the first two rows with status `todo`, in order.
