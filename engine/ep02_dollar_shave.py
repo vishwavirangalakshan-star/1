@@ -245,3 +245,16 @@ _SUBS_UNUSED = [
     (P2 + 11.2, P2 + 13.7, "ලබන කතාව, chicken ඉවර වෙච්ච chicken කඩේ."),
     (P2 + 13.8, P2 + 15.0, "Follow කරන්න."),
 ]
+
+
+def THUMB(ctx):
+    """Post cover (added 2026-12-13)."""
+    bg(ctx, 3.0)
+    glow(ctx, W / 2, 1080, 560, C["gold"], 0.28)
+    pill_text(ctx, "BUSINESS KATHA  •  EP 02", W / 2, 330, 48, C["cream"], C["maroon"], padx=40)
+    text(ctx, "$4,500 VIDEO", W / 2, 500, 140, C["cream"], stroke=C["ink"], sw=10)
+    text(ctx, "$1 BILLION COMPANY", W / 2, 650, 104, C["gold"], stroke=C["ink"], sw=12)
+    play_screen(ctx, W / 2, 1020, 1.05)
+    razor(ctx, 250, 1330, 1.0, rot=-0.5)
+    camera(ctx, 820, 1340, 0.85)
+    pill_text(ctx, "DOLLAR SHAVE CLUB", W / 2, 1600, 60, C["ink"], C["gold"], padx=40)

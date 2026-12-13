@@ -232,3 +232,16 @@ SFX = [(0.02, "whoosh", 1, 0.4), (0.45, "thump", 1, None), (0.25, "pop", 1, 700)
        (S4_ - .15, "whoosh", 1, .35), (S4_ + 11.8, "impact", .7, None), (S4_ + 11.85, "ding", 1, 1320),
        (S5_ - .15, "whoosh", 1, .35), (S5_ + 3.0, "ding", 1, 1568), (S5_ + 9.5, "impact", .8, None),
        (S6_ + 3.85, "whoosh", 1, .35), (S6_ + 6.8, "impact", .8, None), (S6_ + 9.45, "whoosh", 1, .4), (S6_ + 10.3, "ding", .7, 1760)]
+
+
+def THUMB(ctx):
+    """Post cover (added 2026-12-13)."""
+    bg(ctx, 3.0)
+    glow(ctx, W / 2, 1080, 560, C["gold"], 0.28)
+    pill_text(ctx, "BUSINESS KATHA  •  EP 01", W / 2, 330, 48, C["cream"], C["maroon"], padx=40)
+    text(ctx, "A 1¢ BURGER", W / 2, 500, 140, C["cream"], stroke=C["ink"], sw=10)
+    text(ctx, "AT McDONALD'S?!", W / 2, 650, 120, C["gold"], stroke=C["ink"], sw=12)
+    shop(ctx, 790, 1260, 0.9, "McDONALD'S", C["mc"])
+    burger(ctx, 400, 1080, 1.25)
+    price_tag(ctx, 640, 960, 1.0, "1¢")
+    pill_text(ctx, "BURGER KING'S CRAZY IDEA", W / 2, 1600, 56, C["ink"], C["gold"], padx=40)

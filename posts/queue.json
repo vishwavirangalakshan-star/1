@@ -15,7 +15,8 @@
       "approved": true,
       "facebook": "posted",
       "instagram": "posted",
-      "tiktok": "posted"
+      "tiktok": "posted",
+      "thumbnail": "thumbnails/ep01-burger-king.jpg"
     },
     {
       "date": "2026-12-11",
@@ -26,7 +27,8 @@
       "approved": true,
       "facebook": "posted",
       "instagram": "posted",
-      "tiktok": "scheduled"
+      "tiktok": "scheduled",
+      "thumbnail": "thumbnails/ep02-dollar-shave.jpg"
     },
     {
       "date": "2026-12-12",
