@@ -112,7 +112,8 @@ has no cover parameter; a custom Facebook cover needs Meta Business Suite in Chr
 
 1. Clone the repo (as in A1; no pip needed). Read `posts/queue.json`.
 2. Find items with today's date, this slot, `approved: true`, and facebook or instagram not
-   "posted". Nothing to post → stop quietly (no message).
+   "posted". A platform marked "scheduled" (e.g. a Facebook Reel scheduled in Meta Business Suite with its cover) is
+   already handled: never post it again, only report it. Nothing to post → stop quietly (no message).
 3. Post with the Windsor.ai connector, using the raw URL of the video and the item's caption:
    - Facebook: `facebook_organic` action `create_reel`, account `872818129252854`,
      params `video_url`, `description`.
