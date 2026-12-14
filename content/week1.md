@@ -11,8 +11,8 @@ check every figure with real sources before it goes in a script.
 | 2026-12-12 | B 20:00 | 04 | Coca-Cola "Share a Coke" | What happened when bottles got people's names | The customer's name grabs attention | ready |
 | 2026-12-13 | A 12:30 | 05 | Red Bull Stratos jump | Why jump from space to sell a drink? | Sell the story, not the product | ready |
 | 2026-12-13 | B 20:00 | 06 | The IKEA effect | Why we value what we build ourselves | Get customers involved | ready |
-| 2026-12-14 | A 12:30 | 07 | Spotify Wrapped | Users share your ad for free | Give customers something to share | todo |
-| 2026-12-14 | B 20:00 | 08 | Domino's "our pizza was bad" turnaround | A company that said its own product was bad | Honesty builds trust | todo |
+| 2026-12-14 | A 12:30 | 07 | Spotify Wrapped | Users share your ad for free | Give customers something to share | ready |
+| 2026-12-14 | B 20:00 | 08 | Domino's "our pizza was bad" turnaround | A company that said its own product was bad | Honesty builds trust | ready |
 | 2026-12-15 | A 12:30 | 09 | Airbnb cereal boxes | How selling cereal saved the company | Survive by being creative | todo |
 | 2026-12-15 | B 20:00 | 10 | Old Spice response videos | Replying to comments with videos | Talk with customers (AI replies) | todo |
 | 2026-12-16 | A 12:30 | 11 | Netflix vs Blockbuster | The company that refused to buy Netflix | Not changing means disappearing | todo |
