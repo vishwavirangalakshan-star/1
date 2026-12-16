@@ -1,6 +1,6 @@
 # Week 1 content calendar (2026-12-12 to 2026-12-18)
 
-Two videos a day. (EP09/EP10 were made on 2026-12-16 after the 12:30 slot had passed, so EP09 moved to 2026-12-16 20:00 and every later topic moved three slots later. Moved one slot earlier on 2026-12-12 so EP03 fills today's 12:30 slot; 2026-12-18 20:00 is free.) Slot A posts at 12:30, slot B at 20:00 (Sri Lanka time, Asia/Colombo).
+Two videos a day. (EP09/EP10 were made on 2026-12-16 after the 12:30 slot had passed, the user chose to post EP09/EP10 on 2026-12-17 at 12:30 and 20:00, so every later topic moved four slots later. Moved one slot earlier on 2026-12-12 so EP03 fills today's 12:30 slot; 2026-12-18 20:00 is free.) Slot A posts at 12:30, slot B at 20:00 (Sri Lanka time, Asia/Colombo).
 Each day's production run makes that day's two videos. Facts in the hook ideas are rough:
 check every figure with real sources before it goes in a script.
 
@@ -13,10 +13,10 @@ check every figure with real sources before it goes in a script.
 | 2026-12-13 | B 20:00 | 06 | The IKEA effect | Why we value what we build ourselves | Get customers involved | ready |
 | 2026-12-14 | A 12:30 | 07 | Spotify Wrapped | Users share your ad for free | Give customers something to share | ready |
 | 2026-12-14 | B 20:00 | 08 | Domino's "our pizza was bad" turnaround | A company that said its own product was bad | Honesty builds trust | ready |
-| 2026-12-16 | B 20:00 | 09 | Airbnb cereal boxes | How selling cereal saved the company | Survive by being creative | ready |
-| 2026-12-17 | A 12:30 | 10 | Old Spice response videos | Replying to comments with videos | Talk with customers (AI replies) | ready |
-| 2026-12-17 | B 20:00 | 11 | Netflix vs Blockbuster | The company that refused to buy Netflix | Not changing means disappearing | todo |
-| 2026-12-18 | A 12:30 | 12 | Apple "Shot on iPhone" billboards | Customers' photos on giant billboards | Big screens + customer content (LED) | todo |
-| 2026-12-18 | B 20:00 | 13 | Starbucks names on cups | Why does the barista write your name? | The power of a small personal touch | todo |
-| 2026-12-19 | A 12:30 | 14 | Dove Real Beauty Sketches | An ad that made people cry | Emotion makes you memorable | todo |
-| 2026-12-19 | B 20:00 | 15 | The 11 pm message (Sri Lankan shop story, clearly framed as an example) | An order lost because the reply came late | AI automation (soft offer + phone numbers) | todo |
+| 2026-12-17 | A 12:30 | 09 | Airbnb cereal boxes | How selling cereal saved the company | Survive by being creative | ready |
+| 2026-12-17 | B 20:00 | 10 | Old Spice response videos | Replying to comments with videos | Talk with customers (AI replies) | ready |
+| 2026-12-18 | A 12:30 | 11 | Netflix vs Blockbuster | The company that refused to buy Netflix | Not changing means disappearing | todo |
+| 2026-12-18 | B 20:00 | 12 | Apple "Shot on iPhone" billboards | Customers' photos on giant billboards | Big screens + customer content (LED) | todo |
+| 2026-12-19 | A 12:30 | 13 | Starbucks names on cups | Why does the barista write your name? | The power of a small personal touch | todo |
+| 2026-12-19 | B 20:00 | 14 | Dove Real Beauty Sketches | An ad that made people cry | Emotion makes you memorable | todo |
+| 2026-12-20 | A 12:30 | 15 | The 11 pm message (Sri Lankan shop story, clearly framed as an example) | An order lost because the reply came late | AI automation (soft offer + phone numbers) | todo |
