@@ -19,4 +19,4 @@ check every figure with real sources before it goes in a script.
 | 2026-12-19 | A 12:30 | 12 | Apple "Shot on iPhone" billboards | Customers' photos on giant billboards | Big screens + customer content (LED) | ready |
 | 2026-12-19 | B 20:00 | 13 | Starbucks names on cups | Why does the barista write your name? | The power of a small personal touch | ready |
 | 2026-12-20 | A 12:30 | 14 | Dove Real Beauty Sketches | An ad that made people cry | Emotion makes you memorable | ready |
-| 2026-12-20 | B 20:00 | 15 | The 11 pm message (Sri Lankan shop story, clearly framed as an example) | An order lost because the reply came late | AI automation (soft offer + phone numbers) | todo |
+| 2026-12-20 | B 20:00 | 15 | The 11 pm message (Sri Lankan shop story, clearly framed as an example) | An order lost because the reply came late | AI automation (soft offer + phone numbers) | ready |
