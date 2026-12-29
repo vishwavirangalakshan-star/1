@@ -1,0 +1,3 @@
+# usage: sheet out offset t...
+o=$1;off=$2;shift 2;T="";F="";for t in "$@";do x=$(python3 -c "print(round($off+$t,2))");T="$T $x";F="$F s_$x.jpg";done
+node r.js still $T | grep -i err; montage $F -tile 3x -geometry 640x360+3+3 $o; rm -f $F
