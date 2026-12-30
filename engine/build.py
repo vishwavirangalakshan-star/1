@@ -24,7 +24,7 @@ def duration(path):
 
 
 def pauses(voice):
-    err = subprocess.run(["ffmpeg", "-i", voice, "-af", "silencedetect=noise=-38dB:d=0.28", "-f", "null", "-"],
+    err = subprocess.run(["ffmpeg", "-i", voice, "-af", "silencedetect=noise=-38dB:d=0.16", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]
     se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
