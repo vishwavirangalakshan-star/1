@@ -21,5 +21,27 @@
     "approval_note": "Vishwa in chat 2026-12-30: \"next video ekth hdl shedule krnn\"",
     "status": "approved, upload due 2026-12-31 13:42 Asia/Colombo (Windsor daily limit)",
     "video_id": null
+  },
+  {
+    "ep": "ep03",
+    "title": "How the Panama Canal Works, and Who Pays to Cross",
+    "description": "A ship owner reportedly bid $5.3 million for a place in the queue at the Panama Canal. In 1928, a swimmer crossed it for 36 cents. So what are ships really paying for?\n\nThis is how the canal lifts giant ships over a country with no pumps, why every crossing uses millions of gallons of rainwater, and where the toll money goes.\n\nFigures are for 2026 unless stated. Maps, ships and locks are simplified drawings.\nSources: Panama Canal Authority, FreightWaves, gCaptain, Maritime Executive, Guinness World Records, ENR, Smithsonian Magazine, McKinsey, Latin Times.",
+    "tags": [
+      "panama canal",
+      "how the panama canal works",
+      "canal locks",
+      "shipping industry",
+      "engineering explained",
+      "global trade",
+      "how things work",
+      "business explained"
+    ],
+    "video": "videos/ep03-panama-canal.mp4",
+    "thumbnail": "thumbnails/ep03-panama-canal.jpg",
+    "publish_at": "2027-01-04T00:30:00+05:30",
+    "approved": true,
+    "approval_note": "Vishwa in chat 2026-12-30: \"shedule krnna, tw video ekakuth hdl shedule krnn\"",
+    "status": "approved, upload due 2027-01-01 13:42 Asia/Colombo (Windsor daily limit)",
+    "video_id": null
   }
 ]

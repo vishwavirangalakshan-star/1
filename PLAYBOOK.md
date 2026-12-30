@@ -58,3 +58,5 @@ from TownLight Media's `main`: never change `main` and never post to TownLight's
 
 Windsor's current plan allows 1 YouTube upload a day; the count resets at midnight Pacific (13:30 Sri Lanka, 12:30 in US
 summer time). If refused, upload after the reset. An item already `approved: true` does not block making the next video.
+Before uploading, check the queue's `status` lines for uploads already due that day and use the next free day.
+Looks used so far: ep01 deep-sea neon, ep02 purple dusk harbour, ep03 daylight paper cut-out. Give each new video another look.
