@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Who Really Owns the Internet's Undersea Cables? | done |
 | 2 | How a Container Ship Makes Money | done |
-| 3 | How the Panama Canal Works, and Who Pays to Cross | todo |
+| 3 | How the Panama Canal Works, and Who Pays to Cross | in progress (Dec 30) |
 | 4 | How GPS Works, and Who Pays for It | todo |
 | 5 | How a Power Grid Stays Balanced Every Second | todo |
 | 6 | How Cities Get Clean Water, and What It Costs | todo |
