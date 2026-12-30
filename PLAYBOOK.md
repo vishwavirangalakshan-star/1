@@ -55,3 +55,6 @@ from TownLight Media's `main`: never change `main` and never post to TownLight's
 3. `youtube_update_video_thumbnail` with the raw thumbnail URL. If YouTube refuses, he must verify his phone at
    https://www.youtube.com/verify.
 4. Save `video_id`, status `scheduled`, push, and tell him the date and time in one line.
+
+Windsor's current plan allows 1 YouTube upload a day; the count resets at midnight Pacific (13:30 Sri Lanka, 12:30 in US
+summer time). If refused, upload after the reset. An item already `approved: true` does not block making the next video.
