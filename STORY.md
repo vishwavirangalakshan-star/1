@@ -1,5 +1,7 @@
 # Story reel playbook (TownLight Media)
 
+> The reels of 31 Dec 2026 - 6 Jan 2027 are finished and wait in `posts/queue.json` (slot 08:00). Do not make new ones for those days; only post them (section 6).
+
 One cut-paper story reel a day. Finished example: `engine/story_cart.py` (reel `videos/story-cart.mp4`). Vishwa's own rules:
 the reels of 31 Dec 2026 - 6 Jan 2027 are posted without waiting for his ok (he asked for this in chat on 30 Dec 2026), but
 only when every check in section 5 passes; any other reel needs his ok in chat first; a cover on every platform; real logo only from `assets/logo.png`;
