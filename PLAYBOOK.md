@@ -19,12 +19,12 @@ from TownLight Media's `main`: never change `main` and never post to TownLight's
    If any item in `posts/queue.json` is still waiting for approval, do not make another video: remind him in one line and stop.
 2. Take the first `todo` in `content/topics.md`.
 3. Research: open 4-6 strong sources (operators, regulators, company filings, trade bodies, good journalism). Note fact + link.
-4. Script, 1,350-1,550 words (Charon reads about 175 words a minute, target 8-9 minutes):
+4. Script, 1,350-1,550 words (Charon reads about 160-175 words a minute, target 8-9 minutes):
    hook with a surprising number in 10 s; "how does it work, and who gets paid?"; how it works in plain steps with one
    analogy; what breaks it; what it costs; who earns and how; a twist; recap; one-line tease of the next topic.
    Short spoken sentences, numbers written as words. Split into 4-5 parts at section breaks.
 5. Voice, in Claude in Chrome on his computer (Chrome saves downloads by itself; the built-in browser asks him to click
-   Save). Browser deviceId 685ec9b7-bc6e-4ee4-8e5f-d1fc521cc372, or 79635908-3073-479d-9aad-72a885e18c89.
+   Save). Browser deviceId 685ec9b7-bc6e-4ee4-8e5f-d1fc521cc372 (the other browser is not set up for AI Studio).
    `https://aistudio.google.com/generate-speech` > Create new dialog > voice **Charon** > Style: `American documentary
    narrator, calm and confident, curious, natural pace, short pauses between paragraphs` > Run. Wait until generation has
    finished, pause playback, then Download. One part at a time. The files land in `C:\Users\ADMIN\Downloads` or
@@ -35,7 +35,7 @@ from TownLight Media's `main`: never change `main` and never post to TownLight's
    `plate`, `bg`, `rr`, maps with d3-geo). `engine/ep01/` is the worked example: scene functions, `main.js` (scene list and
    crossfades), `times.py`. Copy it into a work folder, `npm i world-atlas topojson-client d3-geo puppeteer-core`,
    `node build.js`, `bash sheet.sh out.jpg <offset> <t...>` for test frames. Look at every scene before rendering;
-   fix overlaps and cut-off text. Render with `node r.js film <from> <to> <file>.mp4`, two processes at a time in the
+   fix overlaps, cut-off text and any stretch over 1.5 s with an empty background. Render with `node r.js film <from> <to> <file>.mp4`, two processes at a time in the
    background, join with ffmpeg concat `-c copy`.
 8. Sound: `ep01/bed.py` and `bed2.py` make the original music and place effects. Effects are his Mixkit pack in
    `F:\Users\Downloads\Sound Effect'` (stage them; do not commit them here). Voice on top, music ducked, about -15 LUFS.

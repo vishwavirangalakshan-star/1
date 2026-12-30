@@ -9,5 +9,17 @@
     "approved": true,
     "status": "scheduled",
     "video_id": "uD34RQThfXE"
+  },
+  {
+    "ep": "ep02",
+    "title": "How a Container Ship Makes Money",
+    "description": "One container from Shanghai to Rotterdam: $4,869. The same trip back: $645. So how does a container ship actually make money, and who gets paid when it sails home half empty?\n\nThis is how the box changed shipping, why the biggest ships slow down on purpose, and why a longer route can mean a bigger profit.\n\nFreight prices are from December 2026 and change every week. Maps and routes are illustrative.\nSources: Drewry, UNCTAD, Sea-Intelligence, World Shipping Council, The Geography of Transport Systems, gCaptain, Australian National Maritime Museum.",
+    "video": "videos/ep02-container-ship.mp4",
+    "thumbnail": "thumbnails/ep02-container-ship.jpg",
+    "publish_at": "2027-01-01T00:30:00+05:30",
+    "approved": true,
+    "approval_note": "Vishwa in chat 2026-12-30: \"next video ekth hdl shedule krnn\"",
+    "status": "uploading",
+    "video_id": null
   }
 ]
