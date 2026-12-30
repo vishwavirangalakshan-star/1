@@ -1,5 +1,5 @@
 {
- "_note": "One entry per video. The production run adds entries with approved=false. Only the user's own approval in chat sets approved=true. Posting runs post an entry only when approved=true, its date is today and its slot matches.",
+ "_note": "One entry per video. The production run adds entries with approved=false. Only the user's own approval in chat sets approved=true. Posting runs post an entry only when approved=true, its date is today and its slot matches. Exception: story reels made 2026-12-31 to 2027-01-06 under STORY.md have the user's standing approval (chat, 2026-12-30).",
  "accounts": {
   "facebook_organic": "872818129252854",
   "instagram": "17841435087442721",

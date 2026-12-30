@@ -1,7 +1,8 @@
 # Story reel playbook (TownLight Media)
 
 One cut-paper story reel a day. Finished example: `engine/story_cart.py` (reel `videos/story-cart.mp4`). Vishwa's own rules:
-nothing is posted before **he** says ok in chat; a cover on every platform; real logo only from `assets/logo.png`;
+the reels of 31 Dec 2026 - 6 Jan 2027 are posted without waiting for his ok (he asked for this in chat on 30 Dec 2026), but
+only when every check in section 5 passes; any other reel needs his ok in chat first; a cover on every platform; real logo only from `assets/logo.png`;
 accurate facts; no subtitles; on screen only a few English key words that match what the voice says at that moment.
 Write to him in Singlish, short and plain.
 
@@ -45,15 +46,23 @@ Look at stills of every phrase before rendering; fix overlaps and empty frames. 
 `nohup python3 engine/<name>_build.py out/<x>/voice.wav &` (about 8 minutes) and `engine/story_finish.sh <name> <public-name>`.
 Look at frames of the finished file; check size 1080x1920, length, sound about -15 LUFS and peak under -1 dB.
 
-## 5. Ask
-Push the new engine files, video, cover copy and thumbnail (each file under 100 MB) to `main`, with a `posts/queue.json` item
-`approved: false`, and the topic row `ready`. Send him the video and the cover, then the caption, what the story says, the
-sources, and that you cannot listen to sound, so he must check the voice. Ask him to reply "ok" or say what to change.
+## 5. Checks before posting (all must pass)
+1. Every fact, year and number in the voice text was seen in at least two sources opened in this run.
+2. Voice: made from the final text with voice Daro; `align.py` finds every paragraph, no phrase is missing, cut off or said twice
+   (exp and d agree for every line), and the last line is complete. You cannot hear it, so when in doubt generate it again.
+3. Phone numbers in voice text, picture and caption are exactly 070 3333 050 and 070 3333 548; the logo is right.
+4. Frames of the finished file (one every 3 s) show no overlap, cut-off text, empty frame, wrong spelling or real brand logo.
+5. 1080x1920, 1:45-2:50 long, sound about -15 LUFS, peak under -1 dB; the cover file opens; public links answer 200.
+6. Nothing about politics, religion, a tragedy, a living person's private life or a competitor; no invented claim about TLM.
+Push the engine files, video, cover copy and thumbnail (each under 100 MB) to `main` with a `posts/queue.json` item. All passed:
+`approved: true` with `"approval": "standing, user in chat 2026-12-30"`. Not passed and not fixable: `approved: false`, do not
+post, send him the video and say in one line what is wrong.
 
-## 6. After his ok in that same chat
-Post at once (or at the time he names) with Windsor.ai, once each, after checking `get_action_history` for a post already made:
+## 6. Posting
+Post as soon as the checks pass with Windsor.ai, once each, after checking `get_action_history` for a post already made:
 - Instagram `instagram_create_video_post` 17841435087442721: `videos/<p>.mp4`, `cover_url` = the thumbnail, share_to_feed true.
 - Facebook `facebook_organic_create_video_post` 872818129252854: `videos/<p>-cover.mp4`, caption as description.
 - TikTok `tiktok_organic_create_video_post` `_000T_ktxY_ujYw-cg76k1r7UxR-U7SBhDhk`: `videos/<p>-cover.mp4`, is_ai_generated true.
-URLs: `https://raw.githubusercontent.com/vishwavirangalakshan-star/1/main/<path>`. Then mark the queue item approved and posted, the
-topic `posted`, push, and send him one line with the links.
+URLs: `https://raw.githubusercontent.com/vishwavirangalakshan-star/1/main/<path>`. Then mark the queue item posted, the
+topic `posted`, push, and send him the video, the cover and the links, with the sources in one line. If he then asks to change
+or remove it, do that in the same chat.
