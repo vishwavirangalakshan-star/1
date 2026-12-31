@@ -1,0 +1,15 @@
+Picture a thunderstorm. You see the flash, and you count. One. Two. Three. Then you hear the thunder. The longer the wait, the further away the lightning.
+
+GPS is that trick, done with radio.
+
+Around thirty-one satellites are circling the Earth, about twice a day each, at roughly fourteen thousand kilometres an hour. Each one carries atomic clocks. And each one keeps repeating the same simple message. This is who I am. This is where I am. And this is the time.
+
+Your phone catches the message and checks how late it is. A signal from space takes less than a tenth of a second to arrive. Multiply that delay by the speed of light, and you get a distance.
+
+One satellite tells you that you're somewhere on a giant bubble around it. A second bubble cuts through the first. Now you're somewhere on a ring. A third cuts the ring at two points, and only one of them makes sense. That's you.
+
+But there's a problem. Your phone doesn't have an atomic clock. It has a cheap one. And light is so fast that in one billionth of a second, it travels about thirty centimetres. If your phone's clock is wrong by just one thousandth of a second, your position could be wrong by about three hundred kilometres.
+
+So the phone listens to a fourth satellite. With four signals, it can solve for four things at once. Latitude. Longitude. Height. And the exact time.
+
+Think about what that means. Every time you open a map, a cheap clock in your pocket gets corrected by atomic clocks in space.

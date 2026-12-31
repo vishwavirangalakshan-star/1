@@ -1,0 +1,21 @@
+The biggest winners are the ones who take the free signal, and build something on top of it.
+
+Some sell the device. Take Garmin. In twenty twenty-five, its sales reached seven and a quarter billion dollars, from products for runners, hikers, boats, planes and cars.
+
+Others sell a service. Delivery tracking. Ride hailing. Fleet management. Maps with adverts. Counting every satellite navigation system in the world, not just the American one, the market was worth about three hundred billion euros in twenty twenty-four. And the services now earn more than the devices.
+
+But here's the twist. That same study looked at what GPS had been worth to American business since the nineteen eighties. The answer was about one point four trillion dollars. And the biggest share didn't come from maps. It didn't come from cars.
+
+More than half of it came from telecoms.
+
+Because phone networks don't need GPS to know where they are. Their towers haven't moved. They need it to know what time it is. Every base station has to stay in step with all the others, and GPS is the clock they share. Power grids use GPS time too. So do big financial firms.
+
+So we call it a map in the sky. But a lot of the money is in the clock.
+
+Let's put it together. Taxpayers buy the satellites. The satellites give away the time. Your phone turns time into distance, and distance into a place. And companies turn that place into money.
+
+It costs around two million dollars a day to buy. Losing it could cost a billion.
+
+That might be the best deal in the history of engineering. Or the biggest single thing we all forgot we depend on.
+
+Next time: a machine the size of a continent that has to balance itself every single second. If it slips, the lights go out. I'll see you there.

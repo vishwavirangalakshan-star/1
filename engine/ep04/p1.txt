@@ -1,0 +1,11 @@
+A signal is falling on your head right now. It left a satellite about twenty thousand kilometres away. By the time it gets to you, it's incredibly faint. And your phone can use it to work out where you're standing, to within a few metres.
+
+You have never paid a bill for it. Nobody has. There's no subscription, no login, and no fee.
+
+But if it stopped, one major study estimated that the damage to the American economy alone would be around one billion dollars. Every day.
+
+So how does GPS actually work? And if it's free, who gets paid?
+
+To answer that, we have to start with something strange. GPS satellites don't know where you are. They never have. They can't see you, and they don't track you.
+
+They only do one thing. They tell the time.

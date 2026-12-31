@@ -1,0 +1,15 @@
+Now it gets stranger. Because the clocks in space don't run at the same speed as the clocks on the ground.
+
+Einstein predicted this. The satellites are moving fast, so their clocks lose about seven microseconds a day. But they're also further from Earth's gravity, and that makes them gain about forty-five. Put the two together, and a clock in orbit runs ahead by thirty-eight microseconds, every single day.
+
+It sounds like nothing. But if engineers ignored it, GPS positions would drift by about ten kilometres a day. So the correction is built into the system. Every time you find a coffee shop, you're using Einstein.
+
+There's a second weakness, and this one has no neat fix. The signal is weak. It leaves the satellite with about as much power as a few light bulbs, and it has to cover a huge part of the planet.
+
+So a much stronger radio on the ground can simply drown it out. That's called jamming. Or someone can send a fake signal, and tell your receiver a lie. That's spoofing.
+
+In twenty twenty-six, one researcher who tracks this estimated that around nine hundred flights a day were being affected. And in six days that December, one analysis found that seventy-seven percent of aircraft flying over Lithuania had GPS problems.
+
+The answer so far is better satellites. The newest one went up in April, twenty twenty-six, on a rocket from Florida. It's named after Hedy Lamarr. And the Space Force says this generation is three times more accurate, and eight times harder to jam.
+
+Harder. Not impossible. The whole world is leaning on something very faint.
